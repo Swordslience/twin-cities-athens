@@ -1,0 +1,151 @@
+{
+  "version": "R10.1",
+  "tier": "ultra",
+  "browser": "152.0.7977.42",
+  "errors": [],
+  "rows": [
+    {
+      "n": 1,
+      "name": "卫城山巅",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 66,
+      "p50": 14.3,
+      "p95": 18.5,
+      "meanTri": 3952666,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 2,
+      "name": "全城鸟瞰",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 54.9,
+      "p50": 17.9,
+      "p95": 18.8,
+      "meanTri": 5433449,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 3,
+      "name": "帕特农",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 57.5,
+      "p50": 15.6,
+      "p95": 17.7,
+      "meanTri": 6109148,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 6,
+      "name": "市集",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 78.9,
+      "p50": 12.4,
+      "p95": 14.2,
+      "meanTri": 3984519,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 9,
+      "name": "南坡剧场",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 69.1,
+      "p50": 14.1,
+      "p95": 15.8,
+      "meanTri": 5718769,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 13,
+      "name": "东南取水处",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 100.1,
+      "p50": 9.4,
+      "p95": 10.6,
+      "meanTri": 2513505,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 33,
+      "name": "武装雅典娜",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 80,
+      "p50": 12.2,
+      "p95": 13.1,
+      "meanTri": 5387492,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 34,
+      "name": "胜利女神浮雕",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 85.3,
+      "p50": 11.5,
+      "p95": 12.2,
+      "meanTri": 3702891,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 36,
+      "name": "东部增墙",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 55.4,
+      "p50": 17.4,
+      "p95": 19,
+      "meanTri": 5288867,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "n": 38,
+      "name": "泉屋与广场",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 87.5,
+      "p50": 10.6,
+      "p95": 11.9,
+      "meanTri": 2100073,
+      "gl": 0,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "load": 2332,
+  "median": 74,
+  "min": 54.9
+}

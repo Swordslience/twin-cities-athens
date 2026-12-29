@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>双城纪 · 雅典 R09｜卫城与下城</title><style>
+*{box-sizing:border-box}body{background:#16282b;color:#fff8e7;font:14px "Microsoft Yahei",sans-serif;margin:0;overflow:hidden;--gold:#efcb90;--pane:#142426ed}button,select{cursor:pointer;font:inherit;color:inherit;border:none;background:transparent;white-space:nowrap;transition:background .14s}button:hover,button.on,button:focus-visible{color:var(--gold);background:#fdf4dc1b}button{padding:10px 13px;border-radius:5px}canvas{width:100vw;height:100dvh;display:block;touch-action:none}button:focus-visible{outline:2px solid var(--gold)}[hidden]{display:none!important}
+#start{z-index:15;background:radial-gradient(ellipse at 50% 90%,#42514d,#0c191c);position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#d7c39e}#start b{font:48px STSong,serif;letter-spacing:12px;margin:14px 0 30px;color:#fffbef}
+header{position:absolute;top:0;left:0;right:0;padding:24px 30px 48px;background:linear-gradient(#07171ba8,transparent);display:flex;justify-content:space-between;pointer-events:none}header>div{display:flex;align-items:center;gap:14px}header nav{pointer-events:auto}h1{font:600 22px SimSun,serif;letter-spacing:.12em;margin:0;text-shadow:0 1px 6px #0006}small{display:block;letter-spacing:.16em;font:11px Georgia,serif;color:var(--gold)}header small{color:#fff0c7;margin-top:6px;letter-spacing:.18em;text-shadow:0 1px 4px #081c20}svg{color:#ffe2ad;filter:drop-shadow(0 1px 3px #251b1555)}
+nav,#panel{border:1px solid #f6deb337;background:var(--pane);box-shadow:0 5px 22px #1113;backdrop-filter:blur(15px);padding:5px;border-radius:9px;display:flex;align-items:center}
+#toolsBar{position:fixed;z-index:6;right:24px;bottom:24px;gap:2px;padding:6px;border-radius:17px;background:#101d1fee;border-color:#f6deb32e;box-shadow:0 12px 38px #00000066;backdrop-filter:blur(18px) saturate(1.15);max-width:calc(100vw - 32px);overflow:auto;scrollbar-width:none}
+#toolsBar button{border-radius:12px;padding:10px 13px;font-size:14px}
+#toolsBar .ctx{color:#ffe1a7;box-shadow:inset 0 0 0 1px #efcb9059}
+#ctxWrap{display:flex;gap:2px}
+#ctxWrap:not(:has(button:not([hidden]))){display:none}
+#panel{position:fixed;z-index:8;right:24px;bottom:86px;padding:16px 20px;width:330px;display:block;max-height:calc(100dvh - 112px);overflow:auto}
+#panel h3{margin:8px 0;font:19px SimSun,serif}#close{float:right}#panel label{display:flex;align-items:center;justify-content:space-between;padding:7px 0}input{accent-color:var(--gold)}#panel p{font-size:12px;line-height:1.68;color:#c4c9bf}select{color:var(--gold);background:#142426;padding:4px}#light{display:flex;margin:14px 0}#light button{flex:1}hr{border:0;border-top:1px solid #eee2}
+footer{position:absolute;bottom:0;left:0;right:0;padding:0 20px 22px;display:flex;justify-content:center;pointer-events:none;z-index:5}
+#rail{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:24px;border:1px solid #f6deb32e;background:#101d1fe8;box-shadow:0 12px 38px #00000066;backdrop-filter:blur(18px) saturate(1.15)}
+#rail button{border-radius:18px;padding:9px 14px;font-size:14px}
+#prevView,#nextView{font:20px/1 Georgia,serif;padding:9px 13px;color:#ffe1a7}
+#catalogBtn{display:flex;align-items:baseline;justify-content:center;gap:10px;min-width:180px;color:#fff5de}
+#catalogBtn #index{font:italic 15px Georgia,serif;color:var(--gold)}
+#catalogBtn #place{font:600 16px SimSun,serif;letter-spacing:.1em}
+#catalogBtn i{font-style:normal;font-size:10px;opacity:.6;margin-left:1px}
+#rail .sep{width:1px;height:22px;background:#f6deb333;margin:0 4px}
+#infoBtn{color:#ffe1a7}
+#infoBtn.on{color:var(--gold);background:#fdf4dc1b}
+#infoCard{position:fixed;z-index:5;left:50%;bottom:86px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));padding:14px 20px 15px;border-radius:14px;border:1px solid #f6deb32e;background:#101d1fee;box-shadow:0 12px 40px #00000066;backdrop-filter:blur(18px)}
+#infoCard:before{content:'场景说明';display:block;font:11px Georgia,serif;letter-spacing:.22em;color:var(--gold);margin-bottom:6px}
+#desc{margin:0;color:#efe8d6;font-size:13.5px;line-height:1.78}
+#catalog{position:fixed;inset:0;margin:auto;width:min(900px,94vw);max-height:min(84dvh,760px);padding:0;border:1px solid #f6deb33d;border-radius:18px;background:#0f1d1ff7;color:#fff8e7;box-shadow:0 26px 80px #000000b3;backdrop-filter:blur(20px);overflow:hidden}
+#catalog[open]{display:flex;flex-direction:column}
+#catalog::backdrop{background:#04100fb0;backdrop-filter:blur(2px)}
+#catalog .catHead{display:flex;align-items:center;gap:12px;padding:16px 22px 14px;border-bottom:1px solid #f6deb326;flex:none}
+#catalog .catHead h2{margin:0;font:600 20px SimSun,serif;letter-spacing:.16em}
+#catalog .catHead small{display:inline;margin-left:2px;letter-spacing:.12em;color:#cdb892}
+#catalog .catHead button{margin-left:auto;border:1px solid #f6deb340;border-radius:9px;padding:7px 15px}
+#catalogList{padding:6px 22px 22px;overflow:auto;min-height:0}
+.catSec{margin-top:14px}
+.catSec h4{margin:4px 2px 8px;font:400 12.5px "Microsoft YaHei",sans-serif;letter-spacing:.16em;color:#e5c58f}
+.catGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px}
+.catGrid button{display:flex;align-items:baseline;gap:9px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #f6deb31f;background:#ffffff06;font-size:14px;overflow:hidden}
+.catGrid button small{font:11px Georgia,serif;color:#d9bd8c;letter-spacing:.05em;flex:none}
+.catGrid button span{overflow:hidden;text-overflow:ellipsis}
+.catGrid button:hover{background:#fdf4dc14;color:var(--gold);border-color:#f6deb340}
+.catGrid button.on{background:#efcb90;color:#1c292a;border-color:#efcb90}
+.catGrid button.on small{color:#6a4f28}
+@media(max-width:760px){#catalog .catHead{padding:12px 14px 10px}#catalogList{padding:2px 14px 16px}.catGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.catGrid button{font-size:13px;padding:8px 10px}}
+#marks button{position:absolute;transform:translate(-50%,-100%);background:#13282ae6;color:#ffedc6;font-size:13px;padding:7px 10px;border:1px solid #ecc584a6;z-index:1}#marks button:after{content:'';position:absolute;left:50%;top:100%;height:14px;width:1px;background:var(--gold)}
+.clear #marks,.clear header,.clear footer,.clear #panel,.clear #toolsBar,.clear #infoCard{display:none}#back{display:none;position:absolute;bottom:20px;right:20px;opacity:.3;background:#142426}.clear #back{display:block}#back:hover{opacity:1}
+@media(max-width:1640px){#toolsBar{bottom:82px}#panel{bottom:144px;max-height:calc(100dvh - 160px)}}@media(max-width:970px){header{padding:14px}footer{padding:0 12px 14px}}@media(max-width:760px){header svg,#toolsBar #spin,#toolsBar #reset,#toolsBar #full{display:none}h1{font-size:17px}header small{font-size:9px}#toolsBar button{font-size:12px;padding:8px 9px}#toolsBar{right:10px;bottom:74px;padding:4px;flex-wrap:wrap;justify-content:flex-end}#panel{right:10px;bottom:170px;max-width:95vw;max-height:calc(100dvh - 190px)}#desc{font-size:12.5px}#catalogBtn{min-width:140px}#catalogBtn #place{font-size:14px}#rail{padding:4px}#rail button{padding:8px 9px}}@media(max-height:510px){header{padding:8px 12px}footer{padding:0 12px 8px}#panel{top:61px;bottom:auto;max-height:77vh}}
+#mapKey{position:absolute;top:94px;left:29px;max-width:274px;border:1px solid #fce3ae36;background:#142426ee;padding:14px 18px;line-height:2;border-radius:7px;color:#e3e6dc;font-size:13px}#mapKey strong{display:block;font:600 17px SimSun;color:var(--gold);margin:3px 0 10px}#timeline{display:block;text-align:left;margin-top:8px;padding:7px 9px;color:#ffb59e;border:1px solid #ffae9555}#mapKey em{font-style:normal;color:#8ad4f2}.clear #mapKey{display:none}@media(max-width:1180px),(max-aspect-ratio:3/2){#mapKey{top:70px;left:12px;padding:8px 10px;font-size:11px}#mapKey div{display:none}#mapKey strong{font-size:13px;margin-bottom:4px}#timeline{font-size:11px;margin:0;padding:5px}}
+#book{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:90px 3vw 110px;gap:3vw;background:radial-gradient(ellipse at 45% 35%,#3b514d,#142728 83%);z-index:2}
+#paper{flex:1;max-width:calc((100dvh - 200px)*1.36);height:100%;overflow:hidden;touch-action:none;display:grid;place-items:center}
+#paper svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px #10211f70);cursor:grab;user-select:none}
+#paper svg:active{cursor:grabbing}
+#paper .anchor{cursor:pointer;font:600 17px 'Microsoft YaHei',sans-serif;outline:none}
+.anchor text{paint-order:stroke;stroke:#f8f1db;stroke-width:4px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central}
+.anchor path{stroke:#745843;stroke-width:.95;fill:none}
+.anchor circle{fill:#94482e}
+#paper .anchor:is(:hover,:focus) text{fill:#9b3820;text-decoration:underline;stroke:#fff}
+#paper .anchor.rname{fill:#11647d;font-size:17px}
+#paper .anchor.minor{font-size:15px}
+#paper .anchor.lateText{fill:#943d28}
+#paper .anchor.region{font-size:18px;letter-spacing:1px}
+#book.noRoman .roman,.book #mapKey,.book #marks,.book #infoCard,.book #spin,.book #tag,.book #tools,.book #reset{display:none!important}
+.book header,.book footer{z-index:4}
+#book article{width:clamp(220px,18vw,315px);flex:none}
+#book article h2{font:600 clamp(22px,2.1vw,33px) SimSun,serif;letter-spacing:.05em;margin:13px 0 20px}
+#book p{font-size:clamp(13px,1.02vw,17px);line-height:1.85;color:#eee8d5;margin:14px 0}
+#book p.note{font-size:13px;color:#cbd1c9}
+#book strong{color:#ffcb96;font-weight:500}
+#book button,#returnMap{border:1px solid #f9deaf60;border-radius:5px}
+#book #to3{background:#f1d19a;color:#172828;font-weight:600;margin:10px 0}
+#book #late2{color:#ffc09f}
+#book .zoom{display:flex;gap:5px;margin-top:13px}
+#book .zoom button{padding:5px 12px}
+#book .zoom button:first-child,#book .zoom button:last-child{font-size:20px}
+#returnMap{display:block;margin-bottom:6px;background:#ffdd9d;color:#192c28;padding:8px 12px}
+#mapKey{max-width:257px}
+#readIt{color:#ffe1a7}
+#periodNote{background:#562e23d9;position:absolute;top:90px;right:30px;padding:9px 16px;border:1px solid #ffc59599;border-radius:5px}
+.clear #periodNote,.book #periodNote,.book #readIt{display:none}
+.clear #book{padding:0}.clear #book article{display:none}.clear #paper{max-width:100vw}.clear #back{z-index:6}
+@media(max-height:730px){#book{padding:73px 2vw 91px}#paper{max-width:calc((100dvh - 164px)*1.36)}#book p{margin:7px 0}#book article h2{margin:7px 0}#book .zoom{margin-top:6px}}
+@media(max-width:950px){#book{gap:1.5vw}#book article{width:184px}#book p{font-size:12px}#book article h2{font-size:18px}#book p.note{font-size:11px}#periodNote{top:68px;right:12px;font-size:11px}#mapKey{top:73px}}
+@media(max-width:780px) and (orientation:portrait){#book{flex-direction:column;padding:70px 10px 95px;gap:0}#book article{width:100%;text-align:center}#book article h2,#book article small,#book .tip{display:none}#book article .zoom{display:inline-flex;margin:0}#book article p.note{margin:6px auto;max-width:360px}#paper{width:100%;height:auto;min-height:0;max-width:100%}#book #to3,#book #late2,#book .zoom button{margin:1px;padding:6px 9px;font-size:12px}}@media(max-height:510px){#book{padding:57px 12px 58px}#book .tip,#book article small{display:none}#paper{max-width:calc((100dvh - 115px)*1.36)}#book article h2{font-size:17px}#book p.note{font-size:11px;margin:4px 0}#book #to3,#book #late2{margin:2px 0;padding:5px;font-size:12px}}
+@media(max-width:600px){header>div>div>small{display:none}header h1{font-size:14px}#toolsBar{padding:3px}#toolsBar button{padding:8px 6px;font-size:11px}header{padding:9px 6px}#mapKey{top:60px}#returnMap{font-size:11px;padding:5px 7px}#desc{line-height:1.45}}
+@media(max-width:502px){header{padding:10px 9px}h1{font-size:15px;letter-spacing:0;white-space:nowrap}header small{font-size:8px;letter-spacing:0}#toolsBar button{padding:7px 6px;font-size:11px}}@media(max-width:363px){header>div{display:none}header{justify-content:center}}
+#marks button.planPin{background:#fff2d6f5;color:#352b21;border:1px solid #715f49;font:600 14px "Microsoft YaHei",sans-serif;padding:5px 9px;transform:translate(-50%,-50%);box-shadow:0 1px 5px #16211e73;border-radius:4px}
+#marks button.planPin:after{display:none}
+#marks button.planPin.waterPin{background:#ddf6f6;color:#083f4e;border-color:#14485b}
+#marks button.planPin.latePin{background:#ffe0cd;color:#773321;border-color:#944832}
+#marks button.planPin:hover,#marks button.planPin:focus-visible{background:#143231;color:white}
+@media(max-width:1199px){#marks button.planPin{padding:5px;font-size:12px}}
+@media(max-width:760px){#marks button.planPin{padding:4px 5px;font-size:11px}#paper svg{max-height:100%}#book article .zoom button{min-height:34px}}
+#marks button.planPin{background:#17272af5;color:#ffebc1;border:1px solid #d5bd8e70;text-shadow:none}
+#marks button.planPin.waterPin{color:#c4f3ff;background:#10343cf7;border-color:#9bc9cc91}#marks button.planPin.latePin{color:#ffc4a4;background:#3f2722f5;border-color:#cc9569}
+#marks button.planPin:hover{background:#efd8b4;color:#17272a}
+/* The toolbar can grow to two rows. Keep flyouts above its actual bounds. */
+:root{--lift:150px;--safe:env(safe-area-inset-bottom,0px)}
+footer{bottom:var(--safe)}
+#toolsBar{bottom:calc(24px + var(--safe))}
+#panel,#infoCard{bottom:var(--lift);top:auto;max-height:calc(100dvh - var(--lift) - 14px);overflow:auto;overscroll-behavior:contain}
+#panel{max-width:calc(100vw - 24px)}
+#infoCard{z-index:7}
+#catalogList{overscroll-behavior:contain}
+.book #infoBtn,.book .sep{display:none}
+#back{opacity:.75;bottom:calc(18px + var(--safe))}
+@media(max-width:1640px){#toolsBar{bottom:calc(82px + var(--safe))}}
+@media(max-width:760px){
+ #toolsBar{bottom:calc(74px + var(--safe));max-width:calc(100vw - 20px)}
+ #infoCard{width:calc(100vw - 20px);padding:11px 14px}
+ #rail{max-width:calc(100vw - 12px)}
+ #catalogBtn{min-width:0;gap:6px}
+ #place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #panel{right:12px}
+}
+@media(max-width:380px){
+ footer{padding-inline:6px}
+ #rail button{padding-inline:7px}
+ #catalogBtn #place{letter-spacing:0;font-size:13px}
+}
+@media(max-height:510px){
+ #toolsBar{bottom:calc(67px + var(--safe))}
+ #panel{padding:9px 16px}
+ #infoCard{padding:9px 15px}
+ #infoCard:before{display:none}
+ #desc{line-height:1.5}
+}
+@media(max-height:510px) and (min-width:761px){
+ #toolsBar button{font-size:12px;padding:8px 9px}
+ #toolsBar{padding:4px}
+}
+@media(max-height:510px) and (max-width:950px) {
+ #book{padding:38px 8px 61px;gap:8px}
+ #book article{max-height:100%;overflow:auto}
+ #book #to3,#book #late2{padding:6px 10px;margin:2px 0}
+ #book p.note{font-size:10px;line-height:1.4}
+ #book .zoom{margin-top:4px}
+ .book #toolsBar{bottom:calc(8px + var(--safe))}
+ .book #rail{margin-right:80px}
+}
+#start{padding:16px}
+#start b{font-size:clamp(24px,6vw,48px);letter-spacing:.18em}
+#load{max-width:34em;line-height:1.7}
+#openAtlas{justify-self:center;margin-top:18px;padding:10px 16px;color:#1e2e2d;background:#f1d19a;border-radius:8px;text-decoration:none}
+#start:has(#openAtlas:not([hidden])){overflow:auto}
+@media(max-width:540px){#catalog .catHead small{display:none}}
+@media(max-height:510px){#book article{max-height:100%;overflow:auto}}
+@media(max-height:400px){#mapKey{top:40px;padding:6px 8px}#mapKey strong{display:none}#timeline,#returnMap{padding:5px 7px;font-size:11px}}
+</style></head><body>
+<canvas id="scene" aria-label="雅典古城三维场景"></canvas><div id="marks" hidden></div>
+<section id="book" hidden><div id="paper"></div><article><small>第 10 课　／　城市的布局</small><h2>雅典城市平面图</h2><p class="tip">沿蓝色河道找到市场，再看市场与卫城之间隔着什么。点图上的地名，进入对应的三维视角。</p><button id="to3">看三维全城　↗</button><br class="tip"><button id="late2">隐藏罗马时期增墙</button><div class="zoom"><button id="minus" aria-label="缩小地图">−</button><button id="fit">全图</button><button id="plus" aria-label="放大地图">＋</button></div><p class="note">据教材第 58 页重绘。<strong>赭色斜纹</strong>表示后期扩建范围，沿用教材标名。考古研究将东墙的修筑断在更晚的罗马时期。</p></article></section>
+<div id="periodNote" hidden>叠加显示　·　罗马时期东墙</div><aside hidden id="mapKey"><button id="returnMap">教材平面图</button><strong>雅典　／　三维读图</strong><div>米白城墙　·　青色古代广场<br>金线节庆道路　·　<em>蓝线河道</em><br>西南虚线　长墙走向示意<br><span style="color:#ffae95">东侧红虚线　教材中的罗马东扩</span><br>上北下南　地标与城垣为示意</div><button id="timeline" class="on">隐藏罗马时期东扩</button></aside><header><div><svg viewBox="0 0 48 48" width="47" height="47" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 16 24 5l21 11ZM6 20h36M5 39h38M2 43h44M11 23v13m8-13v13m10-13v13m8-13v13" stroke-linecap="square"/><path d="M20 12h8" /></svg><div><h1>双城纪 · 雅典</h1><small>ATHENS　/　c. 400 BCE　·　R10.1</small></div></div></header>
+<nav id="toolsBar" aria-label="视图工具"><span id="ctxWrap"><button hidden class="ctx" id="seat">坐上看台</button><button hidden class="ctx" id="pedestal">近看基座</button><button hidden class="ctx" id="flowSwitch">暂停水流</button></span><button id="readIt">读图</button><button id="tag">标注</button><button id="spin">环绕</button><button id="reset">复位</button><button id="clean">净览</button><button id="full">全屏</button><button id="tools" aria-controls="panel" aria-expanded="false">图层与光照</button></nav>
+<footer><nav id="rail" aria-label="场景切换"><button id="prevView" title="上一场景 (←)" aria-label="上一场景">‹</button><button id="catalogBtn" aria-controls="catalog" aria-haspopup="dialog" title="打开场景目录"><span id="index"></span><span id="place"></span><i>▾</i></button><button id="nextView" title="下一场景 (→)" aria-label="下一场景">›</button><i class="sep"></i><button id="infoBtn" aria-controls="infoCard" aria-expanded="false" title="场景说明">说明</button></nav></footer>
+<section id="infoCard" hidden><p id="desc"></p></section>
+<dialog id="catalog" aria-label="场景目录"><div class="catHead"><h2>场景目录</h2><small>38 处场景　·　按章节分组</small><button id="catalogClose" title="关闭 (Esc)">关闭 ×</button></div><div id="catalogList"></div></dialog>
+<button id="back">恢复界面 · H</button>
+<div id="panel" hidden><button id="close">关闭 ×</button><h3>雅典 · 约前 400 年</h3><div id="light"><button>晨光</button><button>夕照</button><button>日中</button></div><label>远雾<input id="haze" type="range" min=".16" max="2.2" value="1" step=".05"></label><label>画质<select id="quality"><option value="2" selected>最高</option><option value="1">高清</option><option value="0">兼容</option></select></label><hr>
+<label>院落与民居<input type="checkbox" data-layer="homes" checked></label><label>商摊与人物<input type="checkbox" data-layer="life" checked></label><label>林木<input type="checkbox" data-layer="trees" checked></label><label>道路与城防<input type="checkbox" data-layer="roads" checked></label><label>河道与河岸<input type="checkbox" data-layer="river" checked></label><label>后期东墙叠加<input type="checkbox" id="eastLayer"></label>
+<hr><p>左键转动 · 右键平移 · 滚轮缩放 · 双击聚焦<br>数字 1–0 选前十景 · 左右键遍历 · 底栏 ▾ 打开场景目录 · R 复位 · H 净览</p><p>据教材及广场考古平面图复原。屋舍、人物、色彩与地貌为教学示意。城墙只示大致范围，长墙提示方向。西坡全宽长阶为教学示意，约前400年实际登山用宽坡。雕像外观为推想。教材将东侧增墙归于哈德良时期。考古研究中有将防线断在更晚时期的观点。</p><p id="perf"></p><button id="shot">保存无标注画面 ↓</button></div>
+<div id="start"><small>Α Θ Η Ν Α Ι　　·　　400 BC</small><b>卫城与下城</b><div id="load">读取本地模型…</div><a id="openAtlas" hidden>打开同目录的离线课堂图册 ↗</a></div>
+<script id="athena" type="application/octet-stream">@@ATHENA@@</script><img hidden id="athenaColor" src="data:image/jpeg;base64,@@AC@@"><img hidden id="athenaNormal" src="data:image/jpeg;base64,@@AN@@"><img hidden id="athenaRM" src="data:image/jpeg;base64,@@AM@@"><script id="eLux" type="application/octet-stream">@@ER@@</script><script id="pLux" type="application/octet-stream">@@PR@@</script><script id="relief" type="application/octet-stream">@@AO@@</script><script id="gi" type="application/octet-stream">@@GI@@</script><img hidden id="patterns" src="data:image/png;base64,@@PATTERNS@@"><img hidden id="grit" src="data:image/png;base64,@@GRIT@@"><img hidden id="plots" src="data:image/png;base64,@@PLOTS@@"><img hidden id="usage" src="data:image/png;base64,@@SURFACE@@"><img hidden id="mineral" src="data:image/jpeg;base64,@@STONE@@"><img hidden id="leaflet" src="data:image/png;base64,@@LEAF@@"><script type="application/octet-stream" id="data">@@DATA@@</script><script>@@JS@@</script></body></html>
+

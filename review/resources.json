@@ -1,0 +1,133 @@
+{
+  "buffers": {
+    "orig": 58165344,
+    "after": 33168384,
+    "indicesChecked": 305
+  },
+  "pairs": 2608,
+  "ultra": {
+    "size": 71906570,
+    "sha256": "ca19c648d12b60abb9ab72d9ec41ff9b5c93738b13398b0cddee982e940be6b0",
+    "tex": {
+      "usage": [
+        3072,
+        3072
+      ],
+      "mineral": [
+        2048,
+        2048
+      ],
+      "patterns": [
+        2048,
+        2048
+      ],
+      "plots": [
+        1024,
+        1024
+      ],
+      "grit": [
+        1024,
+        1024
+      ],
+      "athenaColor": [
+        2048,
+        2048
+      ],
+      "athenaNormal": [
+        2048,
+        2048
+      ],
+      "athenaRM": [
+        2048,
+        2048
+      ]
+    },
+    "athena": [
+      429998,
+      46500
+    ]
+  },
+  "hd": {
+    "size": 71677482,
+    "sha256": "34e27b35c75b76d344b14e7f345879f2e81904408eafa828e9116b51ae7f1cf4",
+    "tex": {
+      "usage": [
+        2048,
+        2048
+      ],
+      "mineral": [
+        2048,
+        2048
+      ],
+      "patterns": [
+        2048,
+        2048
+      ],
+      "plots": [
+        1024,
+        1024
+      ],
+      "grit": [
+        1024,
+        1024
+      ],
+      "athenaColor": [
+        2048,
+        2048
+      ],
+      "athenaNormal": [
+        2048,
+        2048
+      ],
+      "athenaRM": [
+        2048,
+        2048
+      ]
+    },
+    "athena": [
+      46500,
+      429998
+    ]
+  },
+  "lite": {
+    "size": 56355858,
+    "sha256": "505dd8858c66a71f0cfca34b84ffc5ad5e728a84b3cd9ffafe52f1f62bac992c",
+    "tex": {
+      "usage": [
+        1024,
+        1024
+      ],
+      "mineral": [
+        1024,
+        1024
+      ],
+      "patterns": [
+        1024,
+        1024
+      ],
+      "plots": [
+        512,
+        512
+      ],
+      "grit": [
+        512,
+        512
+      ],
+      "athenaColor": [
+        1024,
+        1024
+      ],
+      "athenaNormal": [
+        512,
+        512
+      ],
+      "athenaRM": [
+        512,
+        512
+      ]
+    },
+    "athena": [
+      46500
+    ]
+  }
+}

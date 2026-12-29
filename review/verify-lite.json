@@ -1,0 +1,1459 @@
+{
+  "browser": "152.0.7977.42",
+  "tier": "lite",
+  "errors": [],
+  "views": [
+    {
+      "id": 1,
+      "scene": "卫城山巅",
+      "mean": 143.6,
+      "sigma": 38.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3328927,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 244,
+        "textures": 19
+      }
+    },
+    {
+      "id": 2,
+      "scene": "全城鸟瞰",
+      "mean": 136.3,
+      "sigma": 28.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4976436,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 244,
+        "textures": 19
+      }
+    },
+    {
+      "id": 3,
+      "scene": "帕特农",
+      "mean": 159.7,
+      "sigma": 44.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4980759,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 244,
+        "textures": 19
+      }
+    },
+    {
+      "id": 4,
+      "scene": "女像柱廊",
+      "mean": 161.8,
+      "sigma": 51.8,
+      "athena": [
+        46500
+      ],
+      "draw": 2954172,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 259,
+        "textures": 19
+      }
+    },
+    {
+      "id": 5,
+      "scene": "古代广场",
+      "mean": 149.2,
+      "sigma": 36.3,
+      "athena": [
+        46500
+      ],
+      "draw": 1312044,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 259,
+        "textures": 19
+      }
+    },
+    {
+      "id": 6,
+      "scene": "市集",
+      "mean": 119.9,
+      "sigma": 55.9,
+      "athena": [
+        46500
+      ],
+      "draw": 2249817,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 272,
+        "textures": 19
+      }
+    },
+    {
+      "id": 7,
+      "scene": "柱廊与议事",
+      "mean": 139.7,
+      "sigma": 52.9,
+      "athena": [
+        46500
+      ],
+      "draw": 1247786,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 273,
+        "textures": 19
+      }
+    },
+    {
+      "id": 8,
+      "scene": "民居",
+      "mean": 124.4,
+      "sigma": 37.1,
+      "athena": [
+        46500
+      ],
+      "draw": 787158,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 287,
+        "textures": 19
+      }
+    },
+    {
+      "id": 9,
+      "scene": "南坡剧场",
+      "mean": 143.2,
+      "sigma": 46.2,
+      "athena": [
+        46500
+      ],
+      "draw": 4705659,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 287,
+        "textures": 19
+      }
+    },
+    {
+      "id": 10,
+      "scene": "读图",
+      "mean": 132,
+      "sigma": 32.3,
+      "athena": [
+        46500
+      ],
+      "draw": 5436540,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 291,
+        "textures": 19
+      }
+    },
+    {
+      "id": 11,
+      "scene": "院内手艺",
+      "mean": 59.3,
+      "sigma": 33.3,
+      "athena": [
+        46500
+      ],
+      "draw": 1800732,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 294,
+        "textures": 19
+      }
+    },
+    {
+      "id": 12,
+      "scene": "山下望卫城",
+      "mean": 135.3,
+      "sigma": 55.2,
+      "athena": [
+        46500
+      ],
+      "draw": 2910983,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 294,
+        "textures": 19
+      }
+    },
+    {
+      "id": 13,
+      "scene": "东南取水处",
+      "mean": 90,
+      "sigma": 24.7,
+      "athena": [
+        46500
+      ],
+      "draw": 1615067,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 297,
+        "textures": 19
+      }
+    },
+    {
+      "id": 14,
+      "scene": "公民集会",
+      "mean": 132.4,
+      "sigma": 31.4,
+      "athena": [
+        46500
+      ],
+      "draw": 1534970,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 298,
+        "textures": 19
+      }
+    },
+    {
+      "id": 15,
+      "scene": "巷口",
+      "mean": 115.2,
+      "sigma": 59.8,
+      "athena": [
+        46500
+      ],
+      "draw": 1768782,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 298,
+        "textures": 19
+      }
+    },
+    {
+      "id": 16,
+      "scene": "山门西坡",
+      "mean": 129.1,
+      "sigma": 55.8,
+      "athena": [
+        46500
+      ],
+      "draw": 3533334,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 298,
+        "textures": 19
+      }
+    },
+    {
+      "id": 17,
+      "scene": "西门廊",
+      "mean": 86.7,
+      "sigma": 46.4,
+      "athena": [
+        46500
+      ],
+      "draw": 4783996,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 304,
+        "textures": 19
+      }
+    },
+    {
+      "id": 18,
+      "scene": "东山花",
+      "mean": 144.6,
+      "sigma": 61.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4651274,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 304,
+        "textures": 19
+      }
+    },
+    {
+      "id": 19,
+      "scene": "西山花",
+      "mean": 128.2,
+      "sigma": 60.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3584896,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 304,
+        "textures": 19
+      }
+    },
+    {
+      "id": 20,
+      "scene": "柱廊内",
+      "mean": 112.7,
+      "sigma": 45,
+      "athena": [
+        46500
+      ],
+      "draw": 2224003,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 21,
+      "scene": "东门前",
+      "mean": 115,
+      "sigma": 58.7,
+      "athena": [
+        46500
+      ],
+      "draw": 5110324,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 22,
+      "scene": "神庙与城",
+      "mean": 145.8,
+      "sigma": 54.7,
+      "athena": [
+        46500
+      ],
+      "draw": 5064856,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 23,
+      "scene": "檐下彩饰",
+      "mean": 44.3,
+      "sigma": 18.2,
+      "athena": [
+        46500
+      ],
+      "draw": 1545390,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 24,
+      "scene": "南廊六像",
+      "mean": 161.7,
+      "sigma": 58,
+      "athena": [
+        46500
+      ],
+      "draw": 2723982,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 25,
+      "scene": "发辫与衣褶",
+      "mean": 109.8,
+      "sigma": 60.3,
+      "athena": [
+        46500
+      ],
+      "draw": 2477362,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 26,
+      "scene": "北廊",
+      "mean": 95.3,
+      "sigma": 43.5,
+      "athena": [
+        46500
+      ],
+      "draw": 4678673,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 27,
+      "scene": "厄瑞克忒翁",
+      "mean": 153.2,
+      "sigma": 50.6,
+      "athena": [
+        46500
+      ],
+      "draw": 3601694,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 28,
+      "scene": "胜利神庙",
+      "mean": 137,
+      "sigma": 56.9,
+      "athena": [
+        46500
+      ],
+      "draw": 5085300,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 29,
+      "scene": "山门五道",
+      "mean": 53.5,
+      "sigma": 21.7,
+      "athena": [
+        46500
+      ],
+      "draw": 4542640,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 305,
+        "textures": 19
+      }
+    },
+    {
+      "id": 30,
+      "scene": "登山行人",
+      "mean": 115.6,
+      "sigma": 56.4,
+      "athena": [
+        46500
+      ],
+      "draw": 2439358,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 31,
+      "scene": "门内回望",
+      "mean": 123.6,
+      "sigma": 56.1,
+      "athena": [
+        46500
+      ],
+      "draw": 2483436,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 32,
+      "scene": "发辫背面",
+      "mean": 86.4,
+      "sigma": 35.3,
+      "athena": [
+        46500
+      ],
+      "draw": 3810149,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 33,
+      "scene": "武装雅典娜",
+      "mean": 135.6,
+      "sigma": 51.3,
+      "athena": [
+        46500
+      ],
+      "draw": 3807410,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 34,
+      "scene": "胜利女神浮雕",
+      "mean": 203.4,
+      "sigma": 30,
+      "athena": [
+        46500
+      ],
+      "draw": 3067977,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 35,
+      "scene": "城北河道",
+      "mean": 135.7,
+      "sigma": 45,
+      "athena": [
+        46500
+      ],
+      "draw": 876570,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 36,
+      "scene": "东部增墙",
+      "mean": 134.3,
+      "sigma": 26.3,
+      "athena": [
+        46500
+      ],
+      "draw": 4718200,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 37,
+      "scene": "西坡坡脚",
+      "mean": 121.2,
+      "sigma": 64.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3823374,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 38,
+      "scene": "泉屋与广场",
+      "mean": 79,
+      "sigma": 38.3,
+      "athena": [
+        46500
+      ],
+      "draw": 1335601,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    }
+  ],
+  "details": [
+    [
+      "9-seat",
+      {
+        "id": 9,
+        "scene": "南坡剧场",
+        "mean": 122.6,
+        "sigma": 52.2,
+        "athena": [
+          46500
+        ],
+        "draw": 826534,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 288,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "12-seat",
+      {
+        "id": 12,
+        "scene": "山下望卫城",
+        "mean": 132.2,
+        "sigma": 51.4,
+        "athena": [
+          46500
+        ],
+        "draw": 3256727,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 294,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "13-seat",
+      {
+        "id": 13,
+        "scene": "东南取水处",
+        "mean": 87.5,
+        "sigma": 24,
+        "athena": [
+          46500
+        ],
+        "draw": 3758655,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 298,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "20-seat",
+      {
+        "id": 20,
+        "scene": "柱廊内",
+        "mean": 167.6,
+        "sigma": 55.7,
+        "athena": [
+          46500
+        ],
+        "draw": 3070426,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 305,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "28-seat",
+      {
+        "id": 28,
+        "scene": "胜利神庙",
+        "mean": 115.1,
+        "sigma": 57.7,
+        "athena": [
+          46500
+        ],
+        "draw": 4257090,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 305,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "33-seat",
+      {
+        "id": 33,
+        "scene": "武装雅典娜",
+        "mean": 148.4,
+        "sigma": 52.1,
+        "athena": [
+          46500
+        ],
+        "draw": 2276090,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 306,
+          "textures": 19
+        }
+      }
+    ],
+    [
+      "33-pedestal",
+      {
+        "id": 33,
+        "scene": "武装雅典娜",
+        "mean": 116.6,
+        "sigma": 49.6,
+        "athena": [
+          46500
+        ],
+        "draw": 3708346,
+        "gl": 0,
+        "res": [
+          1461,
+          822
+        ],
+        "mem": {
+          "geometries": 306,
+          "textures": 19
+        }
+      }
+    ]
+  ],
+  "repeats": [
+    {
+      "id": 2,
+      "scene": "全城鸟瞰",
+      "mean": 136.3,
+      "sigma": 28.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4976436,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 10,
+      "scene": "读图",
+      "mean": 132,
+      "sigma": 32.3,
+      "athena": [
+        46500
+      ],
+      "draw": 5436540,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 9,
+      "scene": "南坡剧场",
+      "mean": 143.2,
+      "sigma": 46.2,
+      "athena": [
+        46500
+      ],
+      "draw": 4705659,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 13,
+      "scene": "东南取水处",
+      "mean": 89.9,
+      "sigma": 24.6,
+      "athena": [
+        46500
+      ],
+      "draw": 1615067,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 33,
+      "scene": "武装雅典娜",
+      "mean": 135.6,
+      "sigma": 51.3,
+      "athena": [
+        46500
+      ],
+      "draw": 3807410,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 37,
+      "scene": "西坡坡脚",
+      "mean": 121.2,
+      "sigma": 64.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3823374,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 2,
+      "scene": "全城鸟瞰",
+      "mean": 136.3,
+      "sigma": 28.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4976436,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 10,
+      "scene": "读图",
+      "mean": 132,
+      "sigma": 32.3,
+      "athena": [
+        46500
+      ],
+      "draw": 5436540,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 9,
+      "scene": "南坡剧场",
+      "mean": 143.2,
+      "sigma": 46.2,
+      "athena": [
+        46500
+      ],
+      "draw": 4705659,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 13,
+      "scene": "东南取水处",
+      "mean": 90,
+      "sigma": 24.6,
+      "athena": [
+        46500
+      ],
+      "draw": 1615067,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 33,
+      "scene": "武装雅典娜",
+      "mean": 135.6,
+      "sigma": 51.3,
+      "athena": [
+        46500
+      ],
+      "draw": 3807410,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 37,
+      "scene": "西坡坡脚",
+      "mean": 121.2,
+      "sigma": 64.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3823374,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 2,
+      "scene": "全城鸟瞰",
+      "mean": 136.3,
+      "sigma": 28.9,
+      "athena": [
+        46500
+      ],
+      "draw": 4976436,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 10,
+      "scene": "读图",
+      "mean": 132,
+      "sigma": 32.3,
+      "athena": [
+        46500
+      ],
+      "draw": 5436540,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 9,
+      "scene": "南坡剧场",
+      "mean": 143.2,
+      "sigma": 46.2,
+      "athena": [
+        46500
+      ],
+      "draw": 4705659,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 13,
+      "scene": "东南取水处",
+      "mean": 90,
+      "sigma": 24.7,
+      "athena": [
+        46500
+      ],
+      "draw": 1615067,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 33,
+      "scene": "武装雅典娜",
+      "mean": 135.6,
+      "sigma": 51.3,
+      "athena": [
+        46500
+      ],
+      "draw": 3807410,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    },
+    {
+      "id": 37,
+      "scene": "西坡坡脚",
+      "mean": 121.2,
+      "sigma": 64.1,
+      "athena": [
+        46500
+      ],
+      "draw": 3823374,
+      "gl": 0,
+      "res": [
+        1461,
+        822
+      ],
+      "mem": {
+        "geometries": 306,
+        "textures": 19
+      }
+    }
+  ],
+  "checks": {
+    "map size": 1024,
+    "startup": true,
+    "catalog": [
+      5,
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      1
+    ],
+    "modal": true,
+    "jump": true,
+    "9-seat": true,
+    "9-seat back": true,
+    "12-seat": true,
+    "12-seat back": true,
+    "13-seat": true,
+    "13-seat back": true,
+    "20-seat": true,
+    "20-seat back": true,
+    "28-seat": true,
+    "28-seat back": true,
+    "athena": [
+      46500
+    ],
+    "33-seat": true,
+    "33-seat back": true,
+    "33-pedestal": true,
+    "33-pedestal back": true,
+    "wrap next": true,
+    "wrap prev": true,
+    "period": true,
+    "paper": true,
+    "paper to market": true,
+    "hide homes": true,
+    "hide life": true,
+    "hide trees": true,
+    "hide roads": true,
+    "hide river": true,
+    "locked": true,
+    "esc": true,
+    "clean": true,
+    "fullscreen": true,
+    "pause": [
+      [
+        92,
+        0.6468000000000006,
+        1461
+      ],
+      [
+        92,
+        0.6468000000000006,
+        1461
+      ]
+    ],
+    "resume": [
+      [
+        92,
+        0.6468000000000006,
+        1461
+      ],
+      [
+        104,
+        1.1010000000000002,
+        1461
+      ]
+    ],
+    "orbit water": [
+      [
+        104,
+        1.1010000000000002,
+        1461
+      ],
+      [
+        172,
+        1.6012999999999986,
+        1022
+      ]
+    ],
+    "manual after orbit": [
+      [
+        182,
+        1.9226019999999981,
+        1461
+      ],
+      [
+        193,
+        2.3047019999999994,
+        1461
+      ]
+    ],
+    "animated pixels": 2470,
+    "distance": [
+      [
+        90,
+        46500
+      ],
+      [
+        67.2,
+        46500
+      ],
+      [
+        60,
+        46500
+      ],
+      [
+        45.01,
+        46500
+      ],
+      [
+        45,
+        46500
+      ],
+      [
+        44.99,
+        46500
+      ],
+      [
+        24,
+        46500
+      ],
+      [
+        8,
+        46500
+      ],
+      [
+        24,
+        46500
+      ],
+      [
+        44.99,
+        46500
+      ],
+      [
+        45,
+        46500
+      ],
+      [
+        45.01,
+        46500
+      ],
+      [
+        60,
+        46500
+      ],
+      [
+        67.2,
+        46500
+      ],
+      [
+        90,
+        46500
+      ]
+    ],
+    "resource counts": true,
+    "restore": {
+      "id": 33,
+      "scene": "武装雅典娜",
+      "mean": 116.7,
+      "sigma": 49.5,
+      "athena": [
+        46500
+      ],
+      "draw": 3708346,
+      "gl": 0,
+      "res": [
+        1265,
+        712
+      ],
+      "mem": {
+        "geometries": 221,
+        "textures": 19
+      }
+    },
+    "atlas": true
+  },
+  "readyMs": 1824,
+  "stats": {
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cityIndexBytes": 33168384,
+    "renderWidth": 1461,
+    "renderHeight": 822,
+    "tri": 3328927,
+    "calls": 231,
+    "width": 1461,
+    "height": 822,
+    "tier": "轻量",
+    "shot": 0,
+    "frames": 1,
+    "init": 1813.8999999985099,
+    "surface": 1024,
+    "normal": 512
+  }
+}

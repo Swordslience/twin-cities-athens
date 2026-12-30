@@ -5,6 +5,8 @@ import {lesson} from './lesson.js';
 import plan from './plan.json';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {treeFiles,loadGrove} from './treeAssets.js';
+import {createAthensGrove} from './grove.js';
 const TIER=__TIER__,ULTRA=TIER==='ultra',HD=TIER==='hd',LITE=TIER==='lite';
 const out=document.getElementById('scene'),$=id=>document.getElementById(id),vec=(...args)=>new T.Vector3(...args),rad=Math.PI/180;
 function pt(x,y,z){return [x*Math.cos(.225)-y*Math.sin(.225),x*Math.sin(.225)+y*Math.cos(.225),z+151.23]}
@@ -490,7 +492,19 @@ void main(){
 `;
 let R,world,cam,ctrl,items=[],big,fine,focus,quad,pass,ground,stats={},ready=false,auto=false,mode=0,hide=false,moving=false,labels=false,shot=0,ultra=true,dense=true,period=0,frame=0;
 const S=new T.Vector3(),A=vec(.789,.82,.822),make=(k,v)=>k[v],keep={homes:true,trees:true,life:true,roads:true,later:false,traces:false,river:true};
-let pool,waterRAF=0,waterActive=true,waterPrev=0,lightU,fxU,ts=0,snap=null;
+let pool,waterRAF=0,waterActive=true,waterPrev=0,lightU,fxU,ts=0,snap=null,grove=null;
+// 试位新树与旧树排序用同一套有效距离（含高空/最高档/非实体档修正与远裁）。
+function treeDist(p,c){
+ let d=p.distanceTo(c.position);
+ if(c.position.z>300)d*=.55;
+ if(ultra)d*=.71;
+ if(!dense)d*=1.52;
+ return d;
+}
+function treeCull(p,c){
+ if(!dense){let d=p.distanceTo(c.position);if(c.position.z>300)d*=.55;if(d>1510&&c.position.z<1230)return true}
+ return false;
+}
 function uni(ob){return Object.fromEntries(Object.entries(ob).map(([k,value])=>[k,{value}]))}
 function grainTexture(){
  const buf=new Uint8Array(512*512*4);let seed=400;
@@ -556,6 +570,8 @@ async function start(){
  let gl=R.getContext(),ex=gl.getExtension('WEBGL_debug_renderer_info'),device=ex?gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):'';
  ultra=ULTRA;dense=!LITE;stats.device=device;
  setupRecovery();
+ // 树木升级素材与城市数据并行读取；失败只提示一次并保留原树。
+ const groveReady=(ULTRA||HD)?loadGrove().then(g=>({grove:g,names:treeFiles()})).catch(e=>{console.warn('[新树] 模型读取失败，保留原树：'+(e&&e.message||e));return null}):null;
  world=new T.Scene();cam=new T.PerspectiveCamera(39,1,.2,15000);cam.up.set(0,0,1);ctrl=new OrbitControls(cam,out);
  ctrl.enableDamping=false;ctrl.minDistance=1.6;ctrl.maxDistance=3600;ctrl.maxPolarAngle=Math.PI*.591;ctrl.zoomSpeed=.86;ctrl.rotateSpeed=.54;ctrl.screenSpacePanning=false;
  let grain=grainTexture();await $('leaflet').decode();let sprig=new T.Texture($('leaflet'));sprig.needsUpdate=true;sprig.anisotropy=Math.min(12,R.capabilities.getMaxAnisotropy());depth.uniforms.sprig.value=sprig;big=rt(Math.min(R.capabilities.maxTextureSize,ULTRA?5120:2048));fine=rt(Math.min(R.capabilities.maxTextureSize,ULTRA?4096:HD?1536:1024));ground=rt(4,ULTRA?4:0);
@@ -613,10 +629,23 @@ async function start(){
   if(key.startsWith('Demos.')||key.startsWith('Attic.')||carving(key)||key.startsWith('Krene | water'))g.computeVertexNormals();
  }
  let batches=new Map();
- for(let t of db.instances){
-  let [k,x,y,z,a,s1,s2,s3,g,lo,hi]=t,cell=g==='homes'||g==='trees'?Math.floor(x/570)+'/'+Math.floor(y/570):'';
+ // Full-city tree upgrade: whitelist only g==='trees' olive/cypress suffixes {'0'..'6','8'} ('7','9' stone pines never touched).
+ // Group by exact (x,y,z) position key: each slot must own exactly one Twig(0..54), Branch(54..192) and Canopy(192..) record.
+ const ALLOWED_SUF={0:1,1:1,2:1,3:1,4:1,5:1,6:1,8:1};
+ const posGroups=(ULTRA||HD)?new Map():null;
+ for(let idx=0;idx<db.instances.length;idx++){
+  let t=db.instances[idx],[k,x,y,z,a,s1,s2,s3,g,lo,hi]=t,cell=g==='homes'||g==='trees'?Math.floor(x/570)+'/'+Math.floor(y/570):'';
   let id=[k,cell,g,lo,hi].join(".");if(!batches.has(id))batches.set(id,{k,g,lo,hi,list:[]});
-  batches.get(id).list.push({p:vec(x,y,z),m:new T.Matrix4().makeRotationZ(a).scale(vec(s1,s2,s3)).setPosition(x,y,z)});
+  const v={p:vec(x,y,z),m:new T.Matrix4().makeRotationZ(a).scale(vec(s1,s2,s3)).setPosition(x,y,z)};
+  if(posGroups&&g==='trees'&&typeof k==='string'){
+   const dot=k.lastIndexOf('.'),pre=k.slice(0,dot),suf=k.slice(dot+1);
+   if(ALLOWED_SUF[suf]&&(pre==='Twig'||pre==='Branch'||pre==='Canopy')){
+    const pk=x+'|'+y+'|'+z;
+    let grp=posGroups.get(pk);if(!grp)posGroups.set(pk,grp={suf,records:[]});
+    grp.records.push({k,pre,lo,hi,a,s1,s2,s3,v});
+   }
+  }
+  batches.get(id).list.push(v);
  }
  for(let b of batches.values()){
   let m=new T.InstancedMesh(geo[b.k],b.k.startsWith('Krene | water')?pool.material:(b.k.startsWith('Demos.')||b.k.startsWith('Attic.'))?human:carving(b.k)?carved:lit,b.list.length);
@@ -627,7 +656,41 @@ async function start(){
   }
   if(LITE&&b.g==='homes')for(let v of b.list)v.courtyard=Math.hypot(v.p.x+127,v.p.y-363)<65;
  }
+ // Build candidate slots atomically: strict 3-tier structure + species suffix consistency. Union bounding sphere covers all 3 old tiers.
+ const unionSpheres=list=>{
+  let c=list[0].center.clone(),R0=list[0].radius;
+  for(let i=1;i<list.length;i++){const s=list[i],d=c.distanceTo(s.center);if(d+s.radius>R0){const nr=(R0+d+s.radius)*.5;if(d>1e-6)c.lerp(s.center,(nr-R0)/d);R0=nr}}
+  return new T.Sphere(c,R0*1.04);
+ };
+ const candSlots=[];
+ for(const [pk,grp] of posGroups||[]){
+  const rs=grp.records,suf=grp.suf;
+  if(rs.length!==3)continue;
+  const tw=rs.find(r=>r.pre==='Twig'&&r.lo===0&&r.hi===54),br=rs.find(r=>r.pre==='Branch'&&r.lo===54&&r.hi===192),cn=rs.find(r=>r.pre==='Canopy'&&r.lo===192&&r.hi>=9200);
+  if(!tw||!br||!cn)continue;
+  const g0=geo[tw.k];if(!g0.boundingBox)g0.computeBoundingBox();if(!g0.boundingSphere)g0.computeBoundingSphere();
+  for(const r of rs){const gg=geo[r.k];if(!gg.boundingSphere)gg.computeBoundingSphere()}
+  const bb=g0.boundingBox,base=new T.Vector3((bb.min.x+bb.max.x)/2,(bb.min.y+bb.max.y)/2,bb.min.z).applyMatrix4(tw.v.m);
+  const anchor={x:base.x,y:base.y,z:base.z,a:tw.a,H:tw.s3*(bb.max.z-bb.min.z),Wx:tw.s1*(bb.max.x-bb.min.x),Wy:tw.s2*(bb.max.y-bb.min.y)};
+  const spec={key:pk,model:suf==='0'?'T06':'T02',suffix:tw.k,suf};
+  candSlots.push({spec,anchor,bound:unionSpheres(rs.map(r=>geo[r.k].boundingSphere.clone().applyMatrix4(r.v.m))),records:rs});
+ }
  await installAthena({world,items,unpack,lightU,vert,frag,R,redraw:()=>draw(true)});
+ const gd=groveReady?await groveReady:null;
+ if(gd){
+  try{
+   grove=createAthensGrove({lightU,grove:gd.grove,names:gd.names});
+   const usedBatches=new Set();for(const b of items)for(const t of b.list)t.grove=-1;
+   for(const ps of candSlots){
+    const sl=grove.addSlot(ps.spec,ps.anchor,ps.bound);
+    if(sl)for(const r of ps.records){r.v.grove=sl.i;usedBatches.add(r.v)}
+    else console.warn('[新树] 缺少模型，保留原树 '+ps.spec.suffix);
+   }
+   // Flag only batches that actually contain replaced records, for shadow-pass matrix rebuild.
+   for(const b of items)b.hasGrove=b.g==='trees'&&b.list.some(t=>t.grove>=0);
+   stats.trees={slots:grove.slots.length,candidates:candSlots.length};
+  }catch(e){console.warn('[新树] 接入失败，保留原树：'+(e&&e.message||e));grove=null;for(const it of items)it.hasGrove=false}
+ }
  fxU=uni({image0:ground.texture,dep:ground.depthTexture,grain,stepUV:new T.Vector2(),clip:new T.Vector2(),inv:cam.projectionMatrixInverse,viewworld:cam.matrixWorld,air:A,sun:S,zenith:vec(.2,.44,.72),aa:.162,ss:1.17,sampleScale:1});
  quad=new T.Scene();pass=new T.OrthographicCamera(-1,1,1,-1,0,1);quad.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:fxU,vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:post})));
  status('正在计算山体与柱廊的投影…');await new Promise(requestAnimationFrame);
@@ -646,15 +709,20 @@ async function start(){
 
 const depth=new T.ShaderMaterial({uniforms:{sprig:{value:null}},side:T.DoubleSide,colorWrite:false,vertexShader:vert,fragmentShader:'varying vec2 tuv;varying vec4 paint;uniform sampler2D sprig;void main(){if(paint.a>8.5&&paint.a<9.5&&texture2D(sprig,tuv).a<.29)discard;gl_FragColor=vec4(1.);}'});
 const viewVolume=new T.Frustum(),vp=new T.Matrix4();
+function groveEnabled(){return keep.trees!==false&&dense&&((ULTRA&&ultra)||HD)}
 function populate(shadow=0){
  if(!shadow){cam.updateMatrixWorld();viewVolume.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))}
+ if(!shadow&&grove){grove.plan(cam,viewVolume,groveEnabled(),treeDist,treeCull,ultra,dense);grove.commit()}
  for(let b of items){
   let m=b.mesh;
   m.visible=keep[b.g]!==false;
   if(!m.visible)continue;
   if(shadow===1){
    if(b.k==='Athena.near'||b.g==='life'||b.k.startsWith('Kore |')||b.k.startsWith('IO |')||b.k.startsWith('PT | metope')||b.k.startsWith('PT | procession')||b.k==='PT | fluted drum'||b.k==='PT | ceiling coffer'||b.lo===0&&b.g==='homes'||b.g==='trees'&&b.hi<=275){m.visible=false;continue}
-   if(m.count!==b.list.length){b.list.forEach((v,i)=>m.setMatrixAt(i,v.m));m.count=b.list.length;m.instanceMatrix.needsUpdate=true}
+   if(b.hasGrove&&grove){
+    let n=0;for(const t of b.list){if(t.grove>=0&&grove.flags[t.grove])continue;m.setMatrixAt(n++,t.m)}
+    m.count=n;m.visible=n>0;m.instanceMatrix.needsUpdate=true;
+   }else if(m.count!==b.list.length){b.list.forEach((v,i)=>m.setMatrixAt(i,v.m));m.count=b.list.length;m.instanceMatrix.needsUpdate=true}
    continue
   }
   if(b.hi>=99999&&b.lo===0)continue;
@@ -676,7 +744,7 @@ function populate(shadow=0){
    if(!dense&&b.g==='life'&&(b.k.startsWith('figure.')||(b.k.startsWith('Demos.')||b.k.startsWith('Attic.'))))d*=1.56;
    if(!dense&&b.g==='trees')d*=1.52;
 
-   if(d>=b.lo&&d<b.hi){m.setMatrixAt(n++,t.m)}
+   if(d>=b.lo&&d<b.hi){if(t.grove>=0&&grove&&grove.flags[t.grove])continue;m.setMatrixAt(n++,t.m)}
   }
   m.count=n;m.visible=n>0;if(n)m.instanceMatrix.needsUpdate=true;
  }
@@ -690,7 +758,10 @@ function shade(main){
  camera.up.set(0,0,1);camera.position.copy(S).multiplyScalar(main?3000:1100).add(center);
  camera.lookAt(center);camera.updateMatrixWorld(true);
  lightU[main?'wide':'localM'].value.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
- populate(main?1:2);world.overrideMaterial=depth;R.setRenderTarget(target);R.render(world,camera);R.setRenderTarget(null);world.overrideMaterial=null;
+ if(grove){cam.updateMatrixWorld();viewVolume.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));grove.plan(cam,viewVolume,groveEnabled(),treeDist,treeCull,ultra,dense);grove.commit()}
+ populate(main?1:2);world.overrideMaterial=depth;R.setRenderTarget(target);R.render(world,camera);
+ if(grove&&groveEnabled())grove.renderShadow(R,camera,target,world);
+ R.setRenderTarget(null);world.overrideMaterial=null;
 }
 function sun(i){
  lightU.selector.value.set(i===0?1:0,i===1?1:0,i===2?1:0);period=i;S.set(...[[.45,-.76,.72],[-.82,-.43,.274],[.24,.21,1.1]][i]).normalize();
@@ -730,7 +801,12 @@ function draw(rest=false,springTick=false){
   if(rest)shade(false);populate();pool.capture(cam,items,w,h);
   $('flowSwitch').hidden=!pool.near.value;
  }
- R.setClearColor(new T.Color(A.x,A.y,A.z),1);R.setRenderTarget(ground);R.render(world,cam);stats.tri=R.info.render.triangles;stats.calls=R.info.render.calls;
+ R.setClearColor(new T.Color(A.x,A.y,A.z),1);let addG=!!(grove&&grove.drawing()&&groveEnabled());
+  if(addG)world.add(grove.scene);
+  R.setRenderTarget(ground);R.render(world,cam);
+  if(addG)world.remove(grove.scene);
+  let tri=R.info.render.triangles,calls=R.info.render.calls;
+  stats.tri=tri;stats.calls=calls;
  R.setRenderTarget(null);R.render(quad,pass);stats.width=w;stats.height=h;stats.tier=ULTRA?(ultra?'最高':dense?'高清':'兼容'):HD?'贴图高清':'轻量';stats.shot=shot;stats.frames=(stats.frames||0)+1;
  $('perf').textContent=stats.tier+' · '+rw+' × '+rh+' · '+(stats.tri/10000).toFixed(0)+' 万面 · '+stats.calls+' 批次'+(window.__athenaNear?.failed?' · 雅典娜使用常驻模型':'');
  if(!springTick&&labels&&$('book').hidden)showLabels();
@@ -1016,7 +1092,7 @@ function setupUI(){
  });
  window.onresize=()=>{if(!ready)return;positionFlyouts();let angle=detailActive?detailActive[4]:views[shot][4];cam.fov=theatreSeat?51:Math.min(112,2*Math.atan(Math.tan(angle*rad/2)*Math.max(1,(shot===9?1:1.46)/(innerWidth/innerHeight)))/rad);draw(true)};
  out.ondblclick=e=>{let r=new T.Raycaster();r.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let hits=r.intersectObjects(world.children.filter(o=>o.visible));if(hits.length){let p=hits[0].point;ctrl.target.copy(p);cam.position.lerp(p,.44);ctrl.update();draw(true)}};
- window.audit={stats,views,setView,draw,cam,ctrl,world,R,keep,sun,stopSpin};
+ window.audit={stats,views,setView,draw,cam,ctrl,world,R,keep,sun,stopSpin,grove:()=>grove,groveOn:groveEnabled};
 }
 start().catch(e=>{console.warn(e);offerAtlas(e.message==='WebGL 2 不可用'?'此窗口无法使用 WebGL 2。可用新版 Edge 或 Chrome 重试，或改用课堂图册。':'三维场景未能载入。'+e.message)});
 

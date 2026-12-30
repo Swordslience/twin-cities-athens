@@ -6,8 +6,13 @@ const b64=b=>b.toString('base64');
 const names={ultra:'双城纪_雅典篇_R10.1',hd:'双城纪_雅典篇_R10.1_贴图高清版',lite:'双城纪_雅典篇_R10.1_轻量版'};
 const titles={ultra:'双城纪 · 雅典 R10.1｜卫城与下城',hd:'双城纪 · 雅典 R10.1｜贴图高清版 · 卫城与下城',lite:'双城纪 · 雅典 R10.1｜轻量版 · 卫城与下城'};
 const tags={ultra:'',hd:'贴图高清版',lite:'轻量版'};
+const groveNames={ultra:['T02-olive-0','T02-olive-2','italian-cypress-mature-2'],hd:['T02-olive-1','T02-olive-2','italian-cypress-mature-2'],lite:[]};
+const groveNotice='tevy · CC0 1.0 · https://tevy.dev/models/italian-cypress-mature\n'+fs.readFileSync(path.join(T,'Meshoptimizer-LICENSE.md'),'utf8')+'\ntevy · CC0 1.0 · https://tevy.dev/models/olive-tree\nTreeGen · https://github.com/SamG-Coder/ProcThreeTree\n'+fs.readFileSync(path.join(A,'grove','LICENSE'),'utf8')+'\n树形改造（根颈对齐、团簇平滑法线、alpha bleed 去黑边、暖橄榄调色与 WebP 重编码）为本次工程修改；原始 CC0 模型版权归作者所有。';
+const groveTags=tier=>groveNames[tier].map(n=>'<script type="application/octet-stream" data-grove="'+n+'">'+b64(rd('grove/'+n+'.glb'))+'</script>').join('')+(groveNames[tier].length?'<!--\n'+groveNotice+'\n-->':'');
 fs.mkdirSync(O,{recursive:true});
-for(const tier of ['ultra','hd','lite']){
+// 全城换树精修（2026-12-30）只重发最高画质与贴图高清两档，默认重建这两档；轻量版沿用 R10.1 原版（out/ 里保留），可用 node build.cjs lite 手动重建
+const TIERS=process.argv.slice(2).filter(t=>names[t]);
+for(const tier of (TIERS.length?TIERS:['ultra','hd'])){
   const js='/*! '+lic+' */\n'+es.buildSync({absWorkingDir:S,entryPoints:['view.js'],bundle:true,minify:true,write:false,legalComments:'inline',format:'iife',define:{__TIER__:JSON.stringify(tier)}}).outputFiles[0].text;
   let h=fs.readFileSync(path.join(S,'index.html'),'utf8');
   const swap=(a,b)=>{if(h.split(a).length!==2)throw Error('template anchor missing: '+a.slice(0,60));h=h.replace(a,()=>b)};
@@ -38,6 +43,7 @@ for(const tier of ['ultra','hd','lite']){
   };
   if(tier==='hd')sub['@@ATHENAHI@@']=b64(rd('athena_near.gz'));
   for(const [k,v] of Object.entries(sub)){if(h.split(k).length<2){console.log('  (skip unused placeholder)',k);continue}h=h.split(k).join(v)}
+  if(groveNames[tier].length){const jsEsc=js.replace(/<\/script/ig,'<\\/script'),anchor='<script>'+jsEsc;if(h.split(anchor).length!==2)throw Error('grove anchor missing');h=h.replace(anchor,()=>groveTags(tier)+anchor)}
   if(/@@[A-Z]+@@/.test(h))throw Error('unfilled placeholder: '+h.match(/@@[A-Z]+@@/)[0]);
   const f=path.join(O,names[tier]+'.html');fs.writeFileSync(f,h);
   console.log(tier,f,(fs.statSync(f).size/1048576).toFixed(2)+' MB');

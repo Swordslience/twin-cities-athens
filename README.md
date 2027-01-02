@@ -1,122 +1,95 @@
-# 双城纪 · 雅典篇（约公元前 400 年）
+# Athens, c. 400 BCE · A Real-Time 3D Classroom
 
-一个给中学历史课堂用的 3D 雅典城复原：站在卫城山巅看帕特农神庙、山门与武装雅典娜，再走下山坡，到古代广场、泉屋、狄俄尼索斯剧场、民居和街巷里转一转。38 个主视角 + 7 个特写，每个都有讲解文字；打开「读图」还能对着教材式的城市平面图点地名，直达对应场景。
+**Walk the Acropolis and the ancient city below it in WebGL2 — 38 guided viewpoints plus 7 close-ups, three quality tiers, and single-file offline builds for the classroom.**
 
-纯静态网页，没有后端，可断网使用；提供**最高画质 / 贴图高清 / 轻量**三档，以及一份离线课堂图册。配合高中历史选择性必修 2 第 10 课使用。
+**Live demo:** [Athens · Acropolis & Lower City](https://g2510.pages.dev/history/twin-cities/athens/) · [Full book hub](https://g2510.pages.dev/history/twin-cities/) · [Unified showcase](https://g2510.pages.dev/history/twin-cities/showcase/)
 
-> **2026-12-30 更新 · 全城换树精修**：最高画质与贴图高清两档的城内橄榄、柏树换用新模型（`assets/grove/`，内嵌进单文件），改善树冠通透感与重复感；伞松全部保留不动。轻量版、离线课堂图册与课堂入口不变。`out/` 两档成品由 `node build.cjs` 重建、与交付文件逐字节一致（线上 CDN 版本仅把 3 处离线图册链接改为 CDN 绝对地址）。
+**Offline downloads:** [Ultra HTML · 69.5 MB](out/双城纪_雅典篇_R10.1.html) · [HD Textures HTML · 69.1 MB](out/双城纪_雅典篇_R10.1_贴图高清版.html) · [Lite HTML · 53.7 MB](out/双城纪_雅典篇_R10.1_轻量版.html) · [Offline classroom gallery · 24.1 MB](out/雅典_离线课堂图册_R10.1.html) · [Classroom entry](out/00_雅典_R10.1_课堂入口.html)
 
-在线体验（课堂入口）：<https://g2510.pages.dev/history/twin-cities/athens/>
+**Companion projects:** [Twin Cities · Beijing & Rome](https://github.com/Swordslience/twin-cities) · [Wanjia Lights · 37 vernacular dwellings](https://github.com/Swordslience/wanjia-villages) · [中文说明](README.zh-CN.md)
 
-![课堂入口](docs/screenshots/05_课堂入口.jpg)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/01_acropolis_ultra.webp" alt="Acropolis of Athens with the Parthenon — real-time render, Ultra tier" width="100%"><br><sub><b>Acropolis from above</b> — Parthenon, Propylaea and the city below in the Ultra tier.</sub></td>
+    <td width="50%"><img src="docs/readme/02_parthenon_hd.webp" alt="Parthenon colonnade — real-time render, HD Textures tier" width="100%"><br><sub><b>Parthenon</b> — peristyle, entablature and pediment in the HD Textures tier.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/03_athena_statue.webp" alt="Armed Athena statue and explanation card — real-time render" width="100%"><br><sub><b>Armed Athena</b> — statue, offering statues and an in-context explanation card.</sub></td>
+    <td width="50%"><img src="docs/readme/04_acropolis_overview.webp" alt="Panoramic overview of the Acropolis and ancient Athens" width="100%"><br><sub><b>Sanctuary and city</b> — Acropolis plateau, slopes and the urban fabric of c. 400 BCE.</sub></td>
+  </tr>
+</table>
 
-## 三档画质
+## Overview
 
-| 档位 | 单文件包体 | 静止内部渲染 | 地表图边长 | 第 33 景「武装雅典娜」 | 泉屋近水 |
-|---|---:|---|---:|---|---|
-| 最高画质 `双城纪_雅典篇_R10.1.html` | 69.51 MiB | 2880 × 1620 | 3072 | 429,998 面 | 动态反射、折射 |
-| 贴图高清 `双城纪_雅典篇_R10.1_贴图高清版.html` | 69.13 MiB | 1920 × 1080 | 2048 | 429,998 面，按需解码 | 动态反射、折射 |
-| 轻量 `双城纪_雅典篇_R10.1_轻量版.html` | 53.75 MiB | 1461 × 822 | 1024 | 46,500 面 | 简化倒影、动态涟漪 |
+This is a browser-based 3D reconstruction of Athens around **400 BCE**, designed for secondary-school history classrooms (Chinese high-school history, selective compulsory book 2, lesson 10). Start on the Acropolis with the Parthenon, the Propylaea and the armed Athena, then walk down through the Ancient Agora, the spring house, the Theatre of Dionysus, houses and lanes. **38 main viewpoints and 7 close-ups** each carry explanatory text; the “读图 / Read the map” mode links a textbook-style city plan directly to scenes.
 
-本机 RTX 2060 SUPER、1920 × 1080 旋转短测（换树前 R10.1 原版数据）：三档中位帧率 74.0 / 116.2 / 143.0 fps，最低景均帧率 54.9 / 74.0 / 95.9 fps。单轮短测数据，不代表所有机型，完整记录见 [R10.1_复测记录.md](R10.1_复测记录.md)。
+The app is pure static HTML/JavaScript with no backend. It runs entirely offline in modern desktop browsers, offers three quality tiers for different hardware, and includes a separate offline classroom gallery. All three tiers are self-contained single-file HTML builds that open with a double-click.
 
-![卫城山巅（最高画质）](docs/screenshots/01_卫城山巅_最高画质.jpg)
+## Three quality tiers
 
-![武装雅典娜与场景说明](docs/screenshots/02_武装雅典娜与说明卡.jpg)
+| Tier | Single-file size | Internal render (idle) | Ground-map edge | Notes |
+|---|---:|---|---:|---|
+| **Ultra** `双城纪_雅典篇_R10.1.html` | 69.5 MB | 2880 × 1620 | 3072 px | Full geometry: 429,998 triangles at the armed Athena view; dynamic reflections and refraction. |
+| **HD Textures** `..._贴图高清版.html` | 69.1 MB | 1920 × 1080 | 2048 px | Same full 429,998-triangle statue geometry, textures decoded on demand; designed for clarity on classroom projectors. |
+| **Lite** `..._轻量版.html` | 53.7 MB | 1461 × 822 | 1024 px | Simplified geometry (46,500 triangles at Athena), simplified reflections and dynamic ripples; fastest start. |
 
-![场景目录](docs/screenshots/03_场景目录.jpg)
+Local benchmark reference (RTX 2060 SUPER, 1920×1080, short rotation test): median 74 / 116 / 143 fps for Ultra / HD / Lite. These are single-run desktop figures, not a guarantee for integrated GPUs or phones; see [R10.1_复测记录.md](R10.1_复测记录.md) for the full record.
 
-![帕特农（贴图高清）](docs/screenshots/04_帕特农_贴图高清版.jpg)
+## What is inside
 
-38 景总览（R10.1 验收联络图）：
+- **Acropolis & lower city** — Parthenon, Propylaea, Temple of Athena Nike, Erechtheion area, Armed Athena, Ancient Agora, spring house, Theatre of Dionysus, workshops, houses, streets and city walls.
+- **Guided teaching tools** — 38 explained viewpoints, 7 close-ups, textbook-style plan hotspots, cutaway/inspection views and an image/scroll reader.
+- **Day/night lighting, free exploration and classroom framing** — built for projection and for students exploring on their own.
+- **Offline first** — the `out/` folder contains ready-to-run single-file HTML builds and an offline gallery; no server or network is required.
+- **Open, reproducible build** — `build.cjs` rebuilds the three single-file builds; `verify.cjs`, `entry-test.cjs` and `bench.cjs` provide regression and performance checks.
 
-![38 景总览](docs/screenshots/06_38景总览.jpg)
+## Offline builds in `out/`
 
-## 直接用（离线版）
-
-`out/` 里就是可以直接双击打开的单文件成品，**不需要联网，也不需要安装任何东西**：
-
-| 文件 | 用途 |
+| File | Purpose |
 |---|---|
-| `00_雅典_R10.1_课堂入口.html` | 课堂入口：选起始场景（38 景），再选版本 |
-| `双城纪_雅典篇_R10.1.html` | 最高画质 |
-| `双城纪_雅典篇_R10.1_贴图高清版.html` | 贴图高清 |
-| `双城纪_雅典篇_R10.1_轻量版.html` | 轻量（教室电脑先试这一档） |
-| `雅典_离线课堂图册_R10.1.html` | 离线图册：38 张主景 + 标注图，三维打不开时也能上课 |
+| [`out/00_雅典_R10.1_课堂入口.html`](out/00_雅典_R10.1_课堂入口.html) | Classroom launcher and entry page (1.7 MB). |
+| [`out/双城纪_雅典篇_R10.1.html`](out/双城纪_雅典篇_R10.1.html) | Ultra tier, 69.5 MB, single-file offline. |
+| [`out/双城纪_雅典篇_R10.1_贴图高清版.html`](out/双城纪_雅典篇_R10.1_贴图高清版.html) | HD Textures tier, 69.1 MB, single-file offline. |
+| [`out/双城纪_雅典篇_R10.1_轻量版.html`](out/双城纪_雅典篇_R10.1_轻量版.html) | Lite tier, 53.7 MB, single-file offline. |
+| [`out/雅典_离线课堂图册_R10.1.html`](out/雅典_离线课堂图册_R10.1.html) | Offline classroom gallery, 24.1 MB. |
 
-课堂使用要点：
+On GitHub, open a file’s page and use **Raw / Download** to save it locally, or clone the repository. All files in `out/` are self-contained and can be placed on a USB drive.
 
-- 点底部场景名打开「场景目录」（38 景，按主题分组）；左右方向键逐景切换，`1`–`9` 选前九景，`0` 进入三维读图。
-- 「说明」看当前视角的观察提示；鼠标左键旋转、右键平移、滚轮缩放、双击聚焦；`R` 复位、`H` 净览、`F` 全屏、`Esc` 收起弹层。
-- 09 可坐上看台；12、13、20、28 有第二视角；33 可切换「近看盔冠 / 近看基座」；13 可暂停水流。
-- 地址末尾可加 `#view=10`、`#view=33&detail=base`、`#view=33&detail=helmet` 直达。
-- 三维无法启动时，打开离线图册继续讲；图册与三维文件请放在同一文件夹。
+## Repository map
 
-上课建议：先到 10 读图，让学生找市场、卫城和河流；点教材平面图上的地名进入三维；再看 05 古代广场、13 东南取水处、11 院内手艺和 14 公民集会；最后回到 10，切换「罗马时期东扩」，辨认不同时期的城市范围。
-
-## 仓库里有什么
-
-```
-src/                场景逻辑、视角、教学文案与页面模板（view.js / lesson.js / athena.js / spring.js …）
-assets/             几何包（polis.gz 等）、贴图、图册模板、封面、grove/ 换树新模型（橄榄 T02 ×3、柏树 ×1）
-out/                构建结果：三档单文件 HTML、离线图册、课堂入口
-build.cjs           打包三档 HTML（esbuild → 单文件内联）
-album.cjs           生成离线课堂图册
-entry.cjs           生成课堂入口页
-compact.mjs         可选：用高精度网页雕像重新生成精简网格
-proof.cjs / layout.cjs / verify.cjs / entry-test.cjs / bench.cjs   验证脚本
-common.cjs          测试脚本公用部分
-review/             验证 JSON 原始记录
-docs/screenshots/   README 截图
-docs/建模依据与史料.md   建模依据、史料出处与取舍（R09 时期整理）
-R10.1_复测记录.md   本轮离线复测记录
-SHA256.txt          仓库内全部文件（除它自己）的 SHA-256
+```text
+out/                  Finished single-file HTML builds and offline classroom entry/gallery
+src/                  Source modules and scene definitions
+assets/               Models, textures, trees (assets/grove/) and shared assets
+docs/                 Modeling basis, historical notes, screenshots and verification records
+build.cjs             Build script for the three single-file HTML builds
+verify.cjs            Regression verification scripts
+bench.cjs             Local benchmark script
+review/               Review records
 ```
 
-本包自包含，不需要另找 R09 和 R10 才能构建。Blender 母版、原始 GLB、原始教材图与旧版工程不在包内。
+## Rebuild and verify
 
-## 重新构建
+Requirements: Node.js and the dependencies in `package.json` / `package-lock.json`.
 
-Node.js 24 和 npm。首次安装依赖需要可用的 npm 源：
-
-```
+```bash
 npm ci
-node build.cjs      # 默认重建最高画质与贴图高清两档（含新树嵌入）；轻量版为 R10.1 原版成品，未换树
-node album.cjs
-node entry.cjs
-```
-
-可选 `node compact.mjs`：用已附带的高精度网页雕像重新生成精简网格（默认直接用 `assets/athena_compact.gz`）。课堂图册模板来自 R09，`album.cjs` 为它增加编号跳转。首页封面取自本机 01 场景画布，`assets/views.json` 是入口的 38 景标题清单。
-
-## 验证
-
-浏览器测试默认用本机安装的 Edge，也可用环境变量 `BROWSER_EXE` 指定 Chrome。设置 `ORIGINAL` 为 R10 三档 HTML 所在目录，可以同机对比 R10 与 R10.1。
-
-```
-node proof.cjs
-node layout.cjs
+node build.cjs
 node verify.cjs
-node entry-test.cjs
-node bench.cjs
 ```
 
-- `proof.cjs` 校验地表与雕像贴图、城市包、305 组索引和 2608 组住宅配对。
-- `layout.cjs` 验证窗口布局（16 种视口，320 × 568 至 1920 × 1080）。
-- `verify.cjs` 覆盖场景、近景、各图层、光照、切档、远近模、活动水景及模拟图形设备中断。
-- `entry-test.cjs` 检查入口、图册、保存图片、缺少 WebGL 与缺损近模。
-- `bench.cjs` 对 10 个视角旋转采样。
+Full Chinese notes, tier history and verification details are in [README.zh-CN.md](README.zh-CN.md).
 
-## 来源与说明
+## License & third-party assets
 
-- 沿用 R09 的城市资产、文字和图册，接续 R10 分档及 R10.1 修订。原工程注明：武装雅典娜雕像与卷涡柱头由项目作者提供，模型来自 Tripo；其余雕像、建筑与人物多为程序化建模。
-- 史料与建模依据（教材第 58 页城市平面图、古城墙研究、广场与泉屋发掘报告、木构剧场复原等）见 [docs/建模依据与史料.md](docs/建模依据与史料.md)。这是约公元前 400 年的**教学复原**：读图中的「罗马时期东扩」是分期叠加，西坡全宽长阶、雅典娜造型与柱座等为示意，不能据模型推算真实城周、面积或人口。
-- 第三方许可：three.js（MIT，见 `Three.js-LICENSE.txt`）、meshoptimizer（MIT，见 `Meshoptimizer-LICENSE.md`）；构建与测试依赖（esbuild、sharp、three、playwright-core）见 `package.json` / `package-lock.json`。
+- **Original code, documentation and original procedural models** are released under the [MIT License](LICENSE).
+- **Third-party components and assets** remain under their own licenses — see [NOTICE.md](NOTICE.md):
+  - three.js — MIT (see `Three.js-LICENSE.txt`).
+  - meshoptimizer — MIT (see `Meshoptimizer-LICENSE.md`).
+  - Olive and cypress tree models in `assets/grove/` — **CC0 1.0** by tevy (`tevy.dev`), with tree-generation work from **TreeGen** (MIT, Copyright © 2026 SamG-Coder and contributors). Modified for this project.
+  - Armed Athena statue and volute capital — based on `athena statue 3d model.glb` generated by the project author using **Tripo**; check Tripo’s usage terms before commercial redistribution.
+  - City geometry, terrain, buildings, people and most textures were generated by this project; historical modeling notes are in `docs/建模依据与史料.md`.
 
-## 许可
+## Topics
 
-- 本仓库代码与文档：MIT，见 [LICENSE](LICENSE)。
-- 第三方组件与模型素材的许可、署名见 [NOTICE.md](NOTICE.md)；对外分发或再发布前，请先核对武装雅典娜雕像母模（Tripo）的使用条款。
-
----
-
-版本：R10.1 · 全城换树精修 2026-12-30
+`threejs` · `webgl` · `ancient-athens` · `ancient-greece` · `acropolis` · `parthenon` · `3d-reconstruction` · `digital-humanities` · `cultural-heritage` · `education` · `history-education` · `offline-web-app`
